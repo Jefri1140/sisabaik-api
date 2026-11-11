@@ -25,3 +25,21 @@ export function sisaWaktu(iso, sekarang) {
  if (menit < 1440) return `${Math.ceil(menit / 60)} jam lagi`;
  return `${Math.ceil(menit / 1440)} hari lagi`;
 }
+export function labelPesanan(nilai) {
+  return {
+    "menunggu-konfirmasi": "Menunggu konfirmasi",
+    dikonfirmasi: "Dikonfirmasi",
+    "siap-diambil": "Siap diambil",
+    selesai: "Selesai",
+    dibatalkan: "Dibatalkan",
+    ditolak: "Ditolak",
+  }[nilai] ?? String(nilai ?? "").replaceAll("-", " ");
+}
+
+export function labelPembayaran(nilai) {
+  return {
+    menunggu: "Menunggu pembayaran",
+    dibayar: "Dibayar",
+    gratis: "Gratis",
+  }[nilai] ?? String(nilai ?? "").replaceAll("-", " ");
+}
